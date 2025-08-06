@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Password Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      text-align: center;
+      padding-top: 50px;
+    }
+
+    .box {
+      background: Yellow;
+      padding: 20px;
+      width: 300px;
+      margin: auto;
+      border-radius: 8px;
+      box-shadow: 0 0 10px black;
+    }
+
+    input, button {
+      padding: 10px;
+      width: 90%;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    label {
+      display: block;
+      margin: 5px 0;
+      font-size: 16px;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Password Generator</h2>
+
+    <input type="number" id="length" placeholder="Password length (6-12)" min="6" max="12">
+
+    <label><input type="checkbox" id="uppercase"> Include Uppercase</label>
+    <label><input type="checkbox" id="numbers"> Include Numbers</label>
+    <label><input type="checkbox" id="symbols"> Include Symbols</label>
+
+    <button onclick="generatePassword()">Generate</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function generatePassword() {
+      let length = parseInt(document.getElementById("length").value);
+      let useUppercase = document.getElementById("uppercase").checked;
+      let useNumbers = document.getElementById("numbers").checked;
+      let useSymbols = document.getElementById("symbols").checked;
+      let result = document.getElementById("result");
+
+      if (isNaN(length) || length < 6 || length > 12) {
+        alert("Please enter a length between 6 and 12");
+        return;
+      }
+
+      let lower = "abcdefghijklmnopqrstuvwxyz";
+      let upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      let numbers = "0123456789";
+      let symbols = "!@#$%^&*";
+      
+      let allChars = lower;
+      let mustInclude = [];
+
+      if (useUppercase) {
+        allChars += upper;
+        mustInclude.push(upper[Math.floor(Math.random() * upper.length)]);
+      }
+
+      if (useNumbers) {
+        allChars += numbers;
+        mustInclude.push(numbers[Math.floor(Math.random() * numbers.length)]);
+      }
+
+      if (useSymbols) {
+        allChars += symbols;
+        mustInclude.push(symbols[Math.floor(Math.random() * symbols.length)]);
+      }
+
+      // Fill the rest of the password
+      let remainingLength = length - mustInclude.length;
+      let password = "";
+
+      for (let i = 0; i < remainingLength; i++) {
+        password += allChars[Math.floor(Math.random() * allChars.length)];
+      }
+
+      // Add the required characters
+      password += mustInclude.join('');
+
+      // Shuffle password so required characters are not always at the end
+      password = password.split('').sort(() => Math.random() - 0.5).join('');
+
+      result.innerText = "Password: " + password;
+    }
+  </script>
+</body>
+</html>
